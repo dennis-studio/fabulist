@@ -91,8 +91,9 @@
   <div class="grid">
     <section>
       <div class="presets">
-        <button type="button" data-name="Saman Tahanha" class="on">Saman</button>
-        <button type="button" data-name="Rasam Adabi">Rasam</button>
+        <button type="button" data-name="Saman Tahanha" data-role="Co-founder" class="on">Saman</button>
+        <button type="button" data-name="Rasam Adabi" data-role="Co-founder">Rasam</button>
+        <button type="button" data-new="1">+ New</button>
       </div>
 
       <label for="name">Name</label>
@@ -190,7 +191,15 @@
     b.addEventListener('click', function () {
       document.querySelectorAll('.presets button').forEach(function (x) { x.classList.remove('on'); });
       b.classList.add('on');
+      if (b.hasAttribute('data-new')) {
+        $('name').value = '';
+        $('role').value = '';
+        render();
+        $('name').focus();
+        return;
+      }
       $('name').value = b.getAttribute('data-name');
+      $('role').value = b.getAttribute('data-role') || '';
       render();
     });
   });
